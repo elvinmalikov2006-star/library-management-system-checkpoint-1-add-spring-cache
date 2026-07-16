@@ -12,3 +12,6 @@ spring:
 
   liquibase:
     enabled: false
+
+server:
+  port: 8888

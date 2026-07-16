@@ -1,4 +1,4 @@
-package com.example.mslibrarymanagementsystem.entity;
+package com.example.mslibrarymanagementsystem.dao.entity;
 
 import jakarta.persistence.*;
 import lombok.*;

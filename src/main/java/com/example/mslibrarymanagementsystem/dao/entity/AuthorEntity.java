@@ -1,9 +1,8 @@
-package com.example.mslibrarymanagementsystem.entity;
+package com.example.mslibrarymanagementsystem.dao.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
 
-import java.awt.print.Book;
 import java.util.List;
 
 @Getter
