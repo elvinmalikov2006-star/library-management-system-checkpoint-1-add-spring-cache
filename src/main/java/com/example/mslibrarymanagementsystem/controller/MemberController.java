@@ -3,6 +3,7 @@ package com.example.mslibrarymanagementsystem.controller;
 import com.example.mslibrarymanagementsystem.dto.MemberRequestDto;
 import com.example.mslibrarymanagementsystem.dto.MemberResponseDto;
 import com.example.mslibrarymanagementsystem.service.MemberService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
@@ -20,7 +21,7 @@ public class MemberController {
 
     @PostMapping
     @ResponseStatus(CREATED)
-    public void createNewMember(@RequestBody MemberRequestDto dto){
+    public void createNewMember(@Valid @RequestBody MemberRequestDto dto){
         memberService.createNewMember(dto);
     }
 
@@ -41,7 +42,7 @@ public class MemberController {
     }
 
     @PutMapping("/{id}")
-    public void updateMemberById(@PathVariable Long id, @RequestBody MemberRequestDto dto){
+    public void updateMemberById(@PathVariable Long id, @Valid @RequestBody MemberRequestDto dto){
         memberService.updateMemberById(id, dto);
     }
 }

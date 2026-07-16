@@ -3,6 +3,7 @@ package com.example.mslibrarymanagementsystem.controller;
 import com.example.mslibrarymanagementsystem.dto.BookRequestDto;
 import com.example.mslibrarymanagementsystem.dto.BookResponseDto;
 import com.example.mslibrarymanagementsystem.service.BookService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
@@ -20,7 +21,7 @@ public class BookController {
 
     @PostMapping
     @ResponseStatus(CREATED)
-    public void createNewBook(@RequestBody BookRequestDto dto){
+    public void createNewBook(@Valid @RequestBody BookRequestDto dto){
         bookService.createNewBook(dto);
     }
 
@@ -41,7 +42,7 @@ public class BookController {
     }
 
     @PutMapping("/{id}")
-    public void updateBookById(@PathVariable Long id, @RequestBody BookRequestDto dto){
+    public void updateBookById(@PathVariable Long id, @Valid @RequestBody BookRequestDto dto){
         bookService.updateBookById(id, dto);
     }
 }

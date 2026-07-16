@@ -4,6 +4,7 @@ import com.example.mslibrarymanagementsystem.dao.entity.AuthorEntity;
 import com.example.mslibrarymanagementsystem.dao.repository.AuthorRepository;
 import com.example.mslibrarymanagementsystem.dto.AuthorRequestDto;
 import com.example.mslibrarymanagementsystem.dto.AuthorResponseDto;
+import com.example.mslibrarymanagementsystem.exception.AuthorNotFoundException;
 import com.example.mslibrarymanagementsystem.mapper.AuthorMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -27,7 +28,7 @@ public class AuthorService {
     public AuthorResponseDto getAuthorById(Long id){
         var author = authorRepository.findById(id);
         if (author.isEmpty()){
-            throw new RuntimeException(AUTHOR_NOT_FOUND);
+            throw new AuthorNotFoundException(AUTHOR_NOT_FOUND);
         }
         return mapToAuthorResponseDto(author.get());
     }
@@ -35,7 +36,7 @@ public class AuthorService {
     public List<AuthorResponseDto> getAllAuthors(){
         List<AuthorEntity> list = authorRepository.findAll();
         if (list.isEmpty()){
-            throw new RuntimeException(AUTHOR_NOT_FOUND);
+            throw new AuthorNotFoundException(AUTHOR_NOT_FOUND);
         }
         return list.stream().map(AuthorMapper::mapToAuthorResponseDto)
                 .toList();
@@ -48,7 +49,7 @@ public class AuthorService {
     public void updateAuthorById(Long id, AuthorRequestDto dto){
         var author = authorRepository.findById(id);
         if (author.isEmpty()){
-            throw new RuntimeException(AUTHOR_NOT_FOUND);
+            throw new AuthorNotFoundException(AUTHOR_NOT_FOUND);
         }
         var newAuthor = author.get();
         newAuthor.setFullName(dto.getFullName());

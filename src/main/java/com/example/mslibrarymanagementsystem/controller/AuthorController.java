@@ -3,6 +3,7 @@ package com.example.mslibrarymanagementsystem.controller;
 import com.example.mslibrarymanagementsystem.dto.AuthorRequestDto;
 import com.example.mslibrarymanagementsystem.dto.AuthorResponseDto;
 import com.example.mslibrarymanagementsystem.service.AuthorService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
@@ -20,7 +21,7 @@ public class AuthorController {
 
     @PostMapping
     @ResponseStatus(CREATED)
-    public void createNewAuthor(@RequestBody AuthorRequestDto dto){
+    public void createNewAuthor(@Valid @RequestBody AuthorRequestDto dto){
         authorService.createNewAuthor(dto);
     }
 
@@ -41,7 +42,7 @@ public class AuthorController {
     }
 
     @PutMapping({"/{id}"})
-    public void updateAuthorById(@PathVariable Long id, @RequestBody AuthorRequestDto dto){
+    public void updateAuthorById(@PathVariable Long id, @Valid @RequestBody AuthorRequestDto dto){
         authorService.updateAuthorById(id, dto);
     }
 }
