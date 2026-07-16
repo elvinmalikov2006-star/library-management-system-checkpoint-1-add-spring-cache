@@ -1,9 +1,15 @@
 package com.example.mslibrarymanagementsystem.controller;
 
+import com.example.mslibrarymanagementsystem.dto.AuthorRequestDto;
+import com.example.mslibrarymanagementsystem.dto.AuthorResponseDto;
 import com.example.mslibrarymanagementsystem.service.AuthorService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+import static org.springframework.http.HttpStatus.CREATED;
+import static org.springframework.http.HttpStatus.NO_CONTENT;
 
 @RestController
 @RequiredArgsConstructor
@@ -11,4 +17,31 @@ import org.springframework.web.bind.annotation.RestController;
 public class AuthorController {
 
     private final AuthorService authorService;
+
+    @PostMapping
+    @ResponseStatus(CREATED)
+    public void createNewAuthor(@RequestBody AuthorRequestDto dto){
+        authorService.createNewAuthor(dto);
+    }
+
+    @GetMapping("/{id}")
+    public AuthorResponseDto getAuthorById(@PathVariable Long id){
+        return authorService.getAuthorById(id);
+    }
+
+    @GetMapping
+    public List<AuthorResponseDto> getAllAuthors(){
+        return authorService.getAllAuthors();
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(NO_CONTENT)
+    public void deleteAuthorById(@PathVariable Long id){
+        authorService.deleteAuthorById(id);
+    }
+
+    @PutMapping({"/{id}"})
+    public void updateAuthorById(@PathVariable Long id, @RequestBody AuthorRequestDto dto){
+        authorService.updateAuthorById(id, dto);
+    }
 }
