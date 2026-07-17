@@ -1,13 +1,13 @@
 package com.example.mslibrarymanagementsystem.controller;
 
+import com.example.mslibrarymanagementsystem.criteria.PageCriteria;
 import com.example.mslibrarymanagementsystem.dto.BookRequestDto;
 import com.example.mslibrarymanagementsystem.dto.BookResponseDto;
+import com.example.mslibrarymanagementsystem.response.PageResponse;
 import com.example.mslibrarymanagementsystem.service.BookService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 import static org.springframework.http.HttpStatus.CREATED;
 import static org.springframework.http.HttpStatus.NO_CONTENT;
@@ -31,8 +31,8 @@ public class BookController {
     }
 
     @GetMapping
-    public List<BookResponseDto> getAllBooks(){
-        return bookService.getAllBooks();
+    public PageResponse<BookResponseDto> getAllBooks(PageCriteria criteria) {
+        return bookService.getAllBooks(criteria);
     }
 
     @DeleteMapping("/{id}")

@@ -1,13 +1,13 @@
 package com.example.mslibrarymanagementsystem.controller;
 
+import com.example.mslibrarymanagementsystem.criteria.PageCriteria;
 import com.example.mslibrarymanagementsystem.dto.MemberRequestDto;
 import com.example.mslibrarymanagementsystem.dto.MemberResponseDto;
+import com.example.mslibrarymanagementsystem.response.PageResponse;
 import com.example.mslibrarymanagementsystem.service.MemberService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 import static org.springframework.http.HttpStatus.CREATED;
 import static org.springframework.http.HttpStatus.NO_CONTENT;
@@ -31,8 +31,8 @@ public class MemberController {
     }
 
     @GetMapping
-    public List<MemberResponseDto> getAllMembers(){
-        return memberService.getAllMembers();
+    public PageResponse<MemberResponseDto> getAllMembers(PageCriteria criteria) {
+        return memberService.getAllMembers(criteria);
     }
 
     @DeleteMapping("/{id}")

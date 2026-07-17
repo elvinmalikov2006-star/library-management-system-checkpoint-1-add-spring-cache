@@ -1,12 +1,18 @@
 package com.example.mslibrarymanagementsystem.service;
 
+import com.example.mslibrarymanagementsystem.criteria.PageCriteria;
 import com.example.mslibrarymanagementsystem.dao.entity.MemberEntity;
 import com.example.mslibrarymanagementsystem.dao.repository.MemberRepository;
 import com.example.mslibrarymanagementsystem.dto.MemberRequestDto;
 import com.example.mslibrarymanagementsystem.dto.MemberResponseDto;
 import com.example.mslibrarymanagementsystem.exception.MemberNotFoundException;
 import com.example.mslibrarymanagementsystem.mapper.MemberMapper;
+import com.example.mslibrarymanagementsystem.response.PageResponse;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -33,14 +39,36 @@ public class MemberService {
         return mapToMemberResponseDto(member.get());
     }
 
-    public List<MemberResponseDto> getAllMembers(){
-        List<MemberEntity> list = memberRepository.findAll();
-        if (list.isEmpty()){
+    public PageResponse<MemberResponseDto> getAllMembers(PageCriteria criteria) {
+        Sort sort = Sort.by(
+                Sort.Direction.fromString(criteria.getDirection()),
+                criteria.getSortBy()
+        );
+
+        Pageable pageable = PageRequest.of(
+                criteria.getPage(),
+                criteria.getCount(),
+                sort
+        );
+
+        Page<MemberEntity> page = memberRepository.findAll(pageable);
+
+        if (page.isEmpty()) {
             throw new MemberNotFoundException(MEMBER_NOT_FOUND);
         }
-        return list.stream()
+
+        List<MemberResponseDto> data = page.getContent()
+                .stream()
                 .map(MemberMapper::mapToMemberResponseDto)
                 .toList();
+
+        return PageResponse.<MemberResponseDto>builder()
+                .data(data)
+                .page(page.getNumber())
+                .count(page.getSize())
+                .totalPages(page.getTotalPages())
+                .totalElements(page.getTotalElements())
+                .build();
     }
 
     public void deleteMemberById(Long id){

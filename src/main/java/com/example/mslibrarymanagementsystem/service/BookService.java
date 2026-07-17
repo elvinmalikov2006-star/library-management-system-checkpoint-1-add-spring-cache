@@ -1,12 +1,18 @@
 package com.example.mslibrarymanagementsystem.service;
 
+import com.example.mslibrarymanagementsystem.criteria.PageCriteria;
 import com.example.mslibrarymanagementsystem.dao.entity.BookEntity;
 import com.example.mslibrarymanagementsystem.dao.repository.BookRepository;
 import com.example.mslibrarymanagementsystem.dto.BookRequestDto;
 import com.example.mslibrarymanagementsystem.dto.BookResponseDto;
 import com.example.mslibrarymanagementsystem.exception.BookNotFoundException;
 import com.example.mslibrarymanagementsystem.mapper.BookMapper;
+import com.example.mslibrarymanagementsystem.response.PageResponse;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -33,13 +39,36 @@ public class BookService {
         return mapToBookResponseDto(book.get());
     }
 
-    public List<BookResponseDto> getAllBooks(){
-        List<BookEntity> list = bookRepository.findAll();
-        if (list.isEmpty()){
+    public PageResponse<BookResponseDto> getAllBooks(PageCriteria criteria) {
+        Sort sort = Sort.by(
+                Sort.Direction.fromString(criteria.getDirection()),
+                criteria.getSortBy()
+        );
+
+        Pageable pageable = PageRequest.of(
+                criteria.getPage(),
+                criteria.getCount(),
+                sort
+        );
+
+        Page<BookEntity> page = bookRepository.findAll(pageable);
+
+        if (page.isEmpty()) {
             throw new BookNotFoundException(BOOK_NOT_FOUND);
         }
-        return list.stream().map(BookMapper::mapToBookResponseDto)
+
+        List<BookResponseDto> data = page.getContent()
+                .stream()
+                .map(BookMapper::mapToBookResponseDto)
                 .toList();
+
+        return PageResponse.<BookResponseDto>builder()
+                .data(data)
+                .page(page.getNumber())
+                .count(page.getSize())
+                .totalPages(page.getTotalPages())
+                .totalElements(page.getTotalElements())
+                .build();
     }
 
     public void deleteBookById(Long id){
