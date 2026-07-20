@@ -14,6 +14,8 @@ The project allows managing books, authors, and members through CRUD operations.
 - Hibernate
 - Gradle
 - Swagger / OpenAPI
+- Unit Tests (Spock Framework)
+- Service Layer Unit Tests (Spock Framework)
 
 ## Project Structure
 
@@ -71,6 +73,10 @@ After starting the application, open:
 ```
 http://localhost:8888/swagger-ui/index.html
 ```
+
+## Testing
+
+The service layer is tested using the **Spock Framework** with Groovy.
 
 ## Features
 
