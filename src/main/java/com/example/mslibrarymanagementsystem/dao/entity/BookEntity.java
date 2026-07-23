@@ -3,6 +3,9 @@ package com.example.mslibrarymanagementsystem.dao.entity;
 import jakarta.persistence.*;
 import lombok.*;
 
+import static jakarta.persistence.FetchType.LAZY;
+import static jakarta.persistence.GenerationType.IDENTITY;
+
 @Getter
 @Setter
 @AllArgsConstructor
@@ -12,14 +15,14 @@ import lombok.*;
 @Table(name = "books")
 public class BookEntity {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = IDENTITY)
     @Column(name = "id")
     private Long id;
     @Column(name = "title")
     private String title;
     @Column(name = "description")
     private String description;
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = LAZY)
     @JoinColumn(name = "author_id", nullable = false)
     private AuthorEntity author;
 }
