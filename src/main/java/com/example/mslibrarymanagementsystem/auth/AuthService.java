@@ -12,6 +12,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import static com.example.mslibrarymanagementsystem.enums.Role.USER;
 import static com.example.mslibrarymanagementsystem.mapper.UserMapper.mapToUserEntity;
 
 @Service
@@ -29,6 +30,7 @@ public class AuthService {
         }
         UserEntity user = mapToUserEntity(dto);
         user.setPassword(passwordEncoder.encode(dto.getPassword()));
+        user.setRole(USER);
         userRepository.save(user);
     }
 

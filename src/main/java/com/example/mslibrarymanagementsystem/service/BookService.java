@@ -2,9 +2,11 @@ package com.example.mslibrarymanagementsystem.service;
 
 import com.example.mslibrarymanagementsystem.criteria.PageCriteria;
 import com.example.mslibrarymanagementsystem.dao.entity.BookEntity;
+import com.example.mslibrarymanagementsystem.dao.repository.AuthorRepository;
 import com.example.mslibrarymanagementsystem.dao.repository.BookRepository;
 import com.example.mslibrarymanagementsystem.dto.BookRequestDto;
 import com.example.mslibrarymanagementsystem.dto.BookResponseDto;
+import com.example.mslibrarymanagementsystem.exception.AuthorNotFoundException;
 import com.example.mslibrarymanagementsystem.exception.BookNotFoundException;
 import com.example.mslibrarymanagementsystem.mapper.BookMapper;
 import com.example.mslibrarymanagementsystem.response.PageResponse;
@@ -25,9 +27,14 @@ import static com.example.mslibrarymanagementsystem.mapper.BookMapper.mapToBookR
 public class BookService {
 
     private final BookRepository bookRepository;
+    private final AuthorRepository authorRepository;
     private static final String BOOK_NOT_FOUND = "Book not found";
 
     public void createNewBook(BookRequestDto dto){
+        var authorId = authorRepository.findById(dto.getAuthorId());
+        if (authorId.isEmpty()){
+            throw new AuthorNotFoundException("Author not found");
+        }
         bookRepository.save(mapToBookEntity(dto));
     }
 
@@ -72,6 +79,10 @@ public class BookService {
     }
 
     public void deleteBookById(Long id){
+        var book = bookRepository.findById(id);
+        if (book.isEmpty()){
+            throw new BookNotFoundException(BOOK_NOT_FOUND);
+        }
         bookRepository.deleteById(id);
     }
 

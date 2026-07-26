@@ -4,6 +4,7 @@ import com.example.mslibrarymanagementsystem.security.JwtAuthenticationFilter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
@@ -24,11 +25,13 @@ public class SecurityConfig {
         http.csrf(AbstractHttpConfigurer::disable);
         http.authorizeHttpRequests(auth -> auth
                 .requestMatchers("/auth/register", "/auth/login").permitAll()
-                .anyRequest().authenticated()
-        );
+                .requestMatchers(HttpMethod.DELETE, "/members/**", "/books/**", "/authors/**")
+                .hasRole("ADMIN")
+                .requestMatchers(HttpMethod.GET, "/members/**", "/books/**", "/authors/**")
+                .hasAnyRole("USER", "ADMIN")
+                .anyRequest().authenticated());
         http.sessionManagement(session ->
-                session.sessionCreationPolicy(STATELESS)
-        );
+                session.sessionCreationPolicy(STATELESS));
         http.addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();
     }
