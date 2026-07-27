@@ -2,14 +2,17 @@
 
 ## About
 
-Library Management System is a REST API developed with Spring Boot.  
-The project allows managing books, authors, and members through CRUD operations.
+Library Management System is a REST API developed with Spring Boot.
+The project allows managing books, authors, members, and user authentication through secure REST endpoints.
 
 ## Technologies
 
 - Java 17
 - Spring Boot
 - Spring Data JPA
+- Spring Security
+- JWT Authentication
+- BCrypt Password Encoder
 - PostgreSQL
 - Hibernate
 - Gradle
@@ -19,20 +22,31 @@ The project allows managing books, authors, and members through CRUD operations.
 
 ## Project Structure
 
-```
+```text
 src
-├── controller
-├── service
-├── dao
-│   ├── entity
-│   └── repository
-├── dto
-├── mapper
-├── response
-├── criteria
-├── constants
-├── exception
-└── resources
+├── main
+│   ├── java
+│   │   └── com.example.mslibrarymanagementsystem
+│   │       ├── auth
+│   │       ├── config
+│   │       ├── constants
+│   │       ├── controller
+│   │       ├── criteria
+│   │       ├── dao
+│   │       │   ├── entity
+│   │       │   └── repository
+│   │       ├── dto
+│   │       ├── enums
+│   │       ├── exception
+│   │       ├── mapper
+│   │       ├── response
+│   │       ├── security
+│   │       ├── service
+│   │       └── Application
+│   └── resources
+│       ├── db.changelog
+│       └── application.yml
+└── test
 ```
 
 ## Installation
@@ -70,7 +84,7 @@ spring:
 
 After starting the application, open:
 
-```
+```text
 http://localhost:8888/swagger-ui/index.html
 ```
 
@@ -79,6 +93,8 @@ http://localhost:8888/swagger-ui/index.html
 The service layer is tested using the **Spock Framework** with Groovy.
 
 ## Features
+
+### Core Features
 
 - CRUD operations for Books
 - CRUD operations for Authors
@@ -90,6 +106,20 @@ The service layer is tested using the **Spock Framework** with Groovy.
 - Pagination
 - Sorting
 - Swagger / OpenAPI Documentation
+
+### Security Features
+
+- User Registration
+- User Login
+- JWT Authentication
+- JWT Token Generation and Validation
+- JWT Expiration Handling
+- Role-Based Authorization (USER / ADMIN)
+- Protected REST Endpoints
+- Password Encryption using BCryptPasswordEncoder
+- Custom Authentication Error Handling (401 Unauthorized)
+- Custom Authorization Error Handling (403 Forbidden)
+- JWT Secret and Expiration Configuration via `application.yml`
 
 ## Author
 

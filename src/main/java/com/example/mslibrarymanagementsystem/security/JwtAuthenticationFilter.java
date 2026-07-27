@@ -3,6 +3,7 @@ package com.example.mslibrarymanagementsystem.security;
 import com.example.mslibrarymanagementsystem.dao.entity.UserEntity;
 import com.example.mslibrarymanagementsystem.dao.repository.UserRepository;
 import com.example.mslibrarymanagementsystem.exception.UserNotFoundException;
+import io.jsonwebtoken.ExpiredJwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -34,19 +35,34 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             return;
         }
         String jwt = authHeader.substring(7);
-        String userEmail = jwtService.extractUsername(jwt);
 
-        UserEntity user = userRepository.findByEmail(userEmail).orElseThrow(
-                () -> new UserNotFoundException("User not found"));
+        try {
+            String userEmail = jwtService.extractUsername(jwt);
+            UserEntity user = userRepository.findByEmail(userEmail)
+                    .orElseThrow(() -> new UserNotFoundException("User not found"));
 
-        if (SecurityContextHolder.getContext().getAuthentication() == null) {
+            if (SecurityContextHolder.getContext().getAuthentication() == null) {
 
-            UsernamePasswordAuthenticationToken authentication =
-                    new UsernamePasswordAuthenticationToken(
-                            user,
-                            null,
-                            user.getAuthorities());
-            SecurityContextHolder.getContext().setAuthentication(authentication);
+                UsernamePasswordAuthenticationToken authentication =
+                        new UsernamePasswordAuthenticationToken(
+                                user,
+                                null,
+                                user.getAuthorities());
+
+                SecurityContextHolder.getContext().setAuthentication(authentication);
+            }
+        } catch (ExpiredJwtException exception) {
+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            response.setContentType("application/json");
+            response.setCharacterEncoding("UTF-8");
+            response.getWriter().write("""
+                {
+                  "status":401,
+                  "error":"Unauthorized",
+                  "message":"JWT token has expired"
+                }
+                """);
+            return;
         }
         filterChain.doFilter(request, response);
     }
