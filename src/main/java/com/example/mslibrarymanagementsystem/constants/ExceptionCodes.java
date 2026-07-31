@@ -8,4 +8,5 @@ public interface ExceptionCodes {
     String USER_NOT_FOUND = "user.not.found";
     String INVALID_EMAIL_OR_PASSWORD = "invalid.email.or.password";
     String EMAIL_ALREADY_EXISTS = "email.already.exists";
+    String CATEGORY_NOT_FOUND = "category.not.found";
 }

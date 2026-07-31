@@ -27,11 +27,32 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http.csrf(AbstractHttpConfigurer::disable);
+
         http.authorizeHttpRequests(auth -> auth
                 .requestMatchers("/auth/register", "/auth/login").permitAll()
-                .requestMatchers(HttpMethod.DELETE, "/members/**", "/books/**", "/authors/**")
+                .requestMatchers(HttpMethod.POST,
+                        "/members/**",
+                        "/books/**",
+                        "/authors/**",
+                        "/categories/**")
                 .hasRole("ADMIN")
-                .requestMatchers(HttpMethod.GET, "/members/**", "/books/**", "/authors/**")
+                .requestMatchers(HttpMethod.PUT,
+                        "/members/**",
+                        "/books/**",
+                        "/authors/**",
+                        "/categories/**")
+                .hasRole("ADMIN")
+                .requestMatchers(HttpMethod.DELETE,
+                        "/members/**",
+                        "/books/**",
+                        "/authors/**",
+                        "/categories/**")
+                .hasRole("ADMIN")
+                .requestMatchers(HttpMethod.GET,
+                        "/members/**",
+                        "/books/**",
+                        "/authors/**",
+                        "/categories/**")
                 .hasAnyRole("USER", "ADMIN")
                 .anyRequest().authenticated());
         http.sessionManagement(session ->

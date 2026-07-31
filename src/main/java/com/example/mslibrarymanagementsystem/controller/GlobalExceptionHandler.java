@@ -59,4 +59,10 @@ public class GlobalExceptionHandler {
     public ExceptionResponse exceptionHandle(UserAlreadyExistsException exception){
         return new ExceptionResponse(EMAIL_ALREADY_EXISTS, exception.getMessage());
     }
+
+    @ExceptionHandler(CategoryNotFoundException.class)
+    @ResponseStatus(CREATED)
+    public ExceptionResponse exceptionHandle(CategoryNotFoundException exception){
+        return new ExceptionResponse(CATEGORY_NOT_FOUND, exception.getMessage());
+    }
 }

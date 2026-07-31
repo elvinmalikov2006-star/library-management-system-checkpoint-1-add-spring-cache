@@ -3,6 +3,8 @@ package com.example.mslibrarymanagementsystem.dao.entity;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.List;
+
 import static jakarta.persistence.FetchType.LAZY;
 import static jakarta.persistence.GenerationType.IDENTITY;
 
@@ -25,4 +27,11 @@ public class BookEntity {
     @ManyToOne(fetch = LAZY)
     @JoinColumn(name = "author_id", nullable = false)
     private AuthorEntity author;
+    @ManyToMany
+    @JoinTable(
+            name = "book_category",
+            joinColumns = @JoinColumn(name = "book_id"),
+            inverseJoinColumns = @JoinColumn(name = "category_id")
+    )
+    private List<CategoryEntity> categories;
 }
