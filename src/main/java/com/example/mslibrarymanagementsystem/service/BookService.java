@@ -96,4 +96,20 @@ public class BookService {
         newBook.setDescription(dto.getDescription());
         bookRepository.save(newBook);
     }
+
+    public List<BookResponseDto> searchBooksByTitle(String title){
+        var list = bookRepository.findByTitleContainingIgnoreCase(title);
+        if (list.isEmpty()){
+            throw new BookNotFoundException(BOOK_NOT_FOUND);
+        }
+        return list.stream().map(BookMapper::mapToBookResponseDto).toList();
+    }
+
+    public List<BookResponseDto> searchBooksByAuthorName(String name){
+        var list = bookRepository.findBooksByAuthorName(name);
+        if (list.isEmpty()){
+            throw new BookNotFoundException(BOOK_NOT_FOUND);
+        }
+        return list.stream().map(BookMapper::mapToBookResponseDto).toList();
+    }
 }

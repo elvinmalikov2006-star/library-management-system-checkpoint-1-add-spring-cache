@@ -11,6 +11,8 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 import static org.springframework.http.HttpStatus.CREATED;
 import static org.springframework.http.HttpStatus.NO_CONTENT;
 
@@ -52,5 +54,17 @@ public class BookController {
     @PutMapping("/{id}")
     public void updateBookById(@PathVariable Long id, @Valid @RequestBody BookRequestDto dto){
         bookService.updateBookById(id, dto);
+    }
+
+    @Operation(summary = "search books by title")
+    @GetMapping("/title")
+    public List<BookResponseDto> searchBooksByTitle(@RequestParam String title){
+        return bookService.searchBooksByTitle(title);
+    }
+
+    @Operation(summary = "search books by author name")
+    @GetMapping("/author")
+    public List<BookResponseDto> searchBooksByAuthorName(@RequestParam String name){
+        return bookService.searchBooksByAuthorName(name);
     }
 }
