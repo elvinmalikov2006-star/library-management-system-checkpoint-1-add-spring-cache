@@ -3,6 +3,7 @@ package com.example.mslibrarymanagementsystem.controller;
 import com.example.mslibrarymanagementsystem.criteria.PageCriteria;
 import com.example.mslibrarymanagementsystem.dto.BookRequestDto;
 import com.example.mslibrarymanagementsystem.dto.BookResponseDto;
+import com.example.mslibrarymanagementsystem.dto.CreateBookAndAuthorRequestDto;
 import com.example.mslibrarymanagementsystem.response.PageResponse;
 import com.example.mslibrarymanagementsystem.service.BookService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -75,5 +76,12 @@ public class BookController {
             @RequestParam(required = false) String author) {
 
         return bookService.searchBooks(title, author);
+    }
+
+    @Operation(summary = "create book and author")
+    @PostMapping("/with-author")
+    @ResponseStatus(CREATED)
+    public void createBookAndAuthor(@Valid @RequestBody CreateBookAndAuthorRequestDto dto){
+        bookService.createBookAndAuthor(dto);
     }
 }

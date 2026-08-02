@@ -6,10 +6,12 @@ import com.example.mslibrarymanagementsystem.dao.repository.AuthorRepository;
 import com.example.mslibrarymanagementsystem.dao.repository.BookRepository;
 import com.example.mslibrarymanagementsystem.dto.BookRequestDto;
 import com.example.mslibrarymanagementsystem.dto.BookResponseDto;
+import com.example.mslibrarymanagementsystem.dto.CreateBookAndAuthorRequestDto;
 import com.example.mslibrarymanagementsystem.exception.AuthorNotFoundException;
 import com.example.mslibrarymanagementsystem.exception.BookNotFoundException;
 import com.example.mslibrarymanagementsystem.mapper.BookMapper;
 import com.example.mslibrarymanagementsystem.response.PageResponse;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -19,8 +21,8 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-import static com.example.mslibrarymanagementsystem.mapper.BookMapper.mapToBookEntity;
-import static com.example.mslibrarymanagementsystem.mapper.BookMapper.mapToBookResponseDto;
+import static com.example.mslibrarymanagementsystem.mapper.AuthorMapper.mapToAuthor;
+import static com.example.mslibrarymanagementsystem.mapper.BookMapper.*;
 
 @Service
 @RequiredArgsConstructor
@@ -134,5 +136,14 @@ public class BookService {
             throw new BookNotFoundException(BOOK_NOT_FOUND);
         }
         return list.stream().map(BookMapper::mapToBookResponseDto).toList();
+    }
+
+    @Transactional
+    public void createBookAndAuthor(CreateBookAndAuthorRequestDto dto){
+        var author = mapToAuthor(dto);
+        authorRepository.save(author);
+
+        var book = mapToBook(dto, author);
+        bookRepository.save(book);
     }
 }
