@@ -67,4 +67,13 @@ public class BookController {
     public List<BookResponseDto> searchBooksByAuthorName(@RequestParam String name){
         return bookService.searchBooksByAuthorName(name);
     }
+
+    @Operation(summary = "search books")
+    @GetMapping("/search")
+    public List<BookResponseDto> searchBooks(
+            @RequestParam(required = false) String title,
+            @RequestParam(required = false) String author) {
+
+        return bookService.searchBooks(title, author);
+    }
 }

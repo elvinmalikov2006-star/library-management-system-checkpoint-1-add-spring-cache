@@ -15,4 +15,7 @@ public interface BookRepository extends JpaRepository<BookEntity, Long> {
 
     @Query("select b from BookEntity b where lower(b.author.fullName) like lower(concat('%', :name, '%') ) ")
     List<BookEntity> findBooksByAuthorName(@Param("name") String name);
+
+    List<BookEntity> findByTitleContainingIgnoreCaseAndAuthorFullNameContainingIgnoreCase(
+            String title, String author);
 }

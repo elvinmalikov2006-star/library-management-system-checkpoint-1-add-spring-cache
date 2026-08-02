@@ -112,4 +112,27 @@ public class BookService {
         }
         return list.stream().map(BookMapper::mapToBookResponseDto).toList();
     }
+
+    public List<BookResponseDto> searchBooks(String title, String author){
+        List<BookEntity> list;
+
+        if (title != null && author != null) {
+            list = bookRepository
+                    .findByTitleContainingIgnoreCaseAndAuthorFullNameContainingIgnoreCase(title, author);
+
+        } else if (title != null) {
+            list = bookRepository.findByTitleContainingIgnoreCase(title);
+
+        } else if (author != null) {
+            list = bookRepository.findBooksByAuthorName(author);
+
+        } else {
+            list = bookRepository.findAll();
+        }
+
+        if (list.isEmpty()) {
+            throw new BookNotFoundException(BOOK_NOT_FOUND);
+        }
+        return list.stream().map(BookMapper::mapToBookResponseDto).toList();
+    }
 }
