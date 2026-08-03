@@ -17,5 +17,5 @@ server:
   port: 8888
 
 jwt:
-  secret: 5Yw9KpLm2QxR8vNa4BcDe7FgHiJkLmNoPqRsTuVwXyZ1234567890
-  expiration: 3600000
+  secret: ${JWT_SECRET}
+  expiration: ${JWT_EXPIRATION}

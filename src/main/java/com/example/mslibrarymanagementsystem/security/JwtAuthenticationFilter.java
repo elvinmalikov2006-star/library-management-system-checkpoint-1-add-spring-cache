@@ -4,6 +4,7 @@ import com.example.mslibrarymanagementsystem.dao.entity.UserEntity;
 import com.example.mslibrarymanagementsystem.dao.repository.UserRepository;
 import com.example.mslibrarymanagementsystem.exception.UserNotFoundException;
 import io.jsonwebtoken.ExpiredJwtException;
+import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -30,10 +31,12 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             throws ServletException, IOException {
 
         String authHeader = request.getHeader("Authorization");
+
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
             filterChain.doFilter(request, response);
             return;
         }
+
         String jwt = authHeader.substring(7);
 
         try {
@@ -42,7 +45,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                     .orElseThrow(() -> new UserNotFoundException("User not found"));
 
             if (SecurityContextHolder.getContext().getAuthentication() == null) {
-
                 UsernamePasswordAuthenticationToken authentication =
                         new UsernamePasswordAuthenticationToken(
                                 user,
@@ -51,6 +53,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
                 SecurityContextHolder.getContext().setAuthentication(authentication);
             }
+
         } catch (ExpiredJwtException exception) {
             response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
             response.setContentType("application/json");
@@ -60,6 +63,19 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                   "status":401,
                   "error":"Unauthorized",
                   "message":"JWT token has expired"
+                }
+                """);
+            return;
+
+        } catch (JwtException exception) {
+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            response.setContentType("application/json");
+            response.setCharacterEncoding("UTF-8");
+            response.getWriter().write("""
+                {
+                  "status":401,
+                  "error":"Unauthorized",
+                  "message":"Invalid JWT token"
                 }
                 """);
             return;
