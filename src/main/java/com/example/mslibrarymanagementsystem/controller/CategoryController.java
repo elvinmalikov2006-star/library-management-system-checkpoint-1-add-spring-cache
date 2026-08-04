@@ -6,6 +6,7 @@ import com.example.mslibrarymanagementsystem.dto.CategoryResponseDto;
 import com.example.mslibrarymanagementsystem.response.PageResponse;
 import com.example.mslibrarymanagementsystem.service.CategoryService;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -14,6 +15,7 @@ import org.springframework.web.bind.annotation.*;
 import static org.springframework.http.HttpStatus.CREATED;
 import static org.springframework.http.HttpStatus.NO_CONTENT;
 
+@SecurityRequirement(name = "Bearer Authentication")
 @Tag(name = "Category Controller", description = "Category Management APIs")
 @RestController
 @RequiredArgsConstructor

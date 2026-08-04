@@ -26,10 +26,16 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        http.csrf(AbstractHttpConfigurer::disable);
 
+        http.csrf(AbstractHttpConfigurer::disable);
         http.authorizeHttpRequests(auth -> auth
-                .requestMatchers("/auth/register", "/auth/login").permitAll()
+                .requestMatchers(
+                        "/auth/register",
+                        "/auth/login",
+                        "/swagger-ui/**",
+                        "/swagger-ui.html",
+                        "/v3/api-docs/**"
+                ).permitAll()
                 .requestMatchers(HttpMethod.POST,
                         "/members/**",
                         "/books/**",
@@ -54,7 +60,8 @@ public class SecurityConfig {
                         "/authors/**",
                         "/categories/**")
                 .hasAnyRole("USER", "ADMIN")
-                .anyRequest().authenticated());
+                .anyRequest().authenticated()
+        );
         http.sessionManagement(session ->
                 session.sessionCreationPolicy(STATELESS));
         http.exceptionHandling(exception -> exception

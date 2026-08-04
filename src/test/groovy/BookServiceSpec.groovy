@@ -1,8 +1,10 @@
 import com.example.mslibrarymanagementsystem.criteria.PageCriteria
 import com.example.mslibrarymanagementsystem.dao.entity.AuthorEntity
 import com.example.mslibrarymanagementsystem.dao.entity.BookEntity
+import com.example.mslibrarymanagementsystem.dao.repository.AuthorRepository
 import com.example.mslibrarymanagementsystem.dao.repository.BookRepository
 import com.example.mslibrarymanagementsystem.dto.BookRequestDto
+import com.example.mslibrarymanagementsystem.dto.CreateBookAndAuthorRequestDto
 import com.example.mslibrarymanagementsystem.service.BookService
 import org.springframework.data.domain.PageImpl
 import org.springframework.data.domain.Pageable
@@ -12,10 +14,12 @@ class BookServiceSpec extends Specification{
 
     private BookService bookService;
     private BookRepository bookRepository;
+    private AuthorRepository authorRepository;
 
     def setup() {
         bookRepository = Mock(BookRepository)
-        bookService = new BookService(bookRepository)
+        authorRepository = Mock(AuthorRepository)
+        bookService = new BookService(bookRepository, authorRepository)
     }
 
     def "create new book"() {
@@ -104,5 +108,25 @@ class BookServiceSpec extends Specification{
         response.count == 1
         response.totalPages == 1
         response.totalElements == 1
+    }
+
+    def "should throw exception when book save fails during create book and author"() {
+        given:
+        def request = new CreateBookAndAuthorRequestDto(
+                "Elvin Malikov",
+                "Spring Boot",
+                "Spring Boot book"
+        )
+
+        when:
+        bookService.createBookAndAuthor(request)
+
+        then:
+        1 * authorRepository.save(_ as AuthorEntity)
+        1 * bookRepository.save(_ as BookEntity) >> {
+            throw new RuntimeException("Database error")
+        }
+
+        thrown(RuntimeException)
     }
 }

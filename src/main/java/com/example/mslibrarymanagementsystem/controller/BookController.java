@@ -7,6 +7,7 @@ import com.example.mslibrarymanagementsystem.dto.CreateBookAndAuthorRequestDto;
 import com.example.mslibrarymanagementsystem.response.PageResponse;
 import com.example.mslibrarymanagementsystem.service.BookService;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -17,6 +18,7 @@ import java.util.List;
 import static org.springframework.http.HttpStatus.CREATED;
 import static org.springframework.http.HttpStatus.NO_CONTENT;
 
+@SecurityRequirement(name = "Bearer Authentication")
 @Tag(name = "Book Controller", description = "Book Management APIs")
 @RestController
 @RequiredArgsConstructor

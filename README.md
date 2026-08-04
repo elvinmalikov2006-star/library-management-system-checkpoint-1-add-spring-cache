@@ -19,6 +19,8 @@ The project allows managing books, authors, members, and user authentication thr
 - Swagger / OpenAPI
 - Unit Tests (Spock Framework)
 - Service Layer Unit Tests (Spock Framework)
+- EntityGraph
+- Transaction Management (@Transactional)
 
 ## Project Structure
 
@@ -92,6 +94,13 @@ http://localhost:8888/swagger-ui/index.html
 
 The service layer is tested using the **Spock Framework** with Groovy.
 
+Implemented unit tests for:
+
+- BookService
+- AuthorService
+- MemberService
+- Transaction Rollback Scenario
+
 ## Features
 
 ### Core Features
@@ -106,6 +115,11 @@ The service layer is tested using the **Spock Framework** with Groovy.
 - Pagination
 - Sorting
 - Swagger / OpenAPI Documentation
+- Dynamic Search by Book Title
+- Dynamic Search by Author Name
+- @Transactional Multi-Entity Operations
+- N+1 Query Optimization using @EntityGraph
+- Transaction Rollback Test (Spock)
 
 ### Security Features
 
@@ -119,7 +133,7 @@ The service layer is tested using the **Spock Framework** with Groovy.
 - Password Encryption using BCryptPasswordEncoder
 - Custom Authentication Error Handling (401 Unauthorized)
 - Custom Authorization Error Handling (403 Forbidden)
-- JWT Secret and Expiration Configuration via `application.yml`
+- JWT Secret and Expiration Configuration via Environment Variables
 
 ## Author
 
