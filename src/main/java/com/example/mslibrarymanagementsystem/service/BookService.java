@@ -13,6 +13,7 @@ import com.example.mslibrarymanagementsystem.mapper.BookMapper;
 import com.example.mslibrarymanagementsystem.response.PageResponse;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -40,6 +41,7 @@ public class BookService {
         bookRepository.save(mapToBookEntity(dto));
     }
 
+    @Cacheable("books")
     public BookResponseDto getBookById(Long id){
         var book = bookRepository.findById(id);
         if (book.isEmpty()){
